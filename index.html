@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你好，世界</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: #eef2f7;
+    background: radial-gradient(1200px 600px at 20% 0%, #2b4c7e 0%, transparent 60%),
+                radial-gradient(900px 500px at 100% 100%, #1f6f6b 0%, transparent 55%),
+                #0f1723;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  main {
+    max-width: 560px;
+    width: 100%;
+    padding: 48px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(6px);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #7fe3c3;
+    border: 1px solid rgba(127, 227, 195, 0.4);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+  }
+  h1 { font-size: 40px; font-weight: 600; line-height: 1.2; margin-bottom: 12px; }
+  p { color: #b8c2d0; line-height: 1.7; }
+  .clock {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    color: #eef2f7;
+  }
+  @media (max-width: 480px) {
+    main { padding: 32px 24px; }
+    h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">已上线</span>
+  <h1>你好，世界</h1>
+  <p>这是一个可以从公网访问的网页。它此刻正运行在你的电脑上，通过 Cloudflare 隧道对外提供服务。</p>
+  <p class="clock" id="clock"></p>
+</main>
+<script>
+  function tick() {
+    document.getElementById('clock').textContent =
+      new Date().toLocaleString('zh-CN', { hour12: false });
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
